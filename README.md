@@ -8,7 +8,7 @@ A monochrome icon pack and widget suite for Android. Aether pairs white app logo
 
 ## What you can do
 
-- Browse **83 icons**, search by app or package name, and tap an icon for a larger preview. Export missing launcher mappings as XML from **Anfragen**.
+- Browse **141 icons**, search by app or package name, and tap an icon for a larger preview. Export missing launcher mappings as XML from **Anfragen**.
 - Search widgets, preview changes, and adjust size, transparency, typeface, spacing, and borders. Aether stores each placed widget's settings separately.
 - Keep notes and tasks on your device. Use the same list name across widgets to share their entries.
 - Choose a city or coordinates for [Open-Meteo](https://open-meteo.com/) forecasts. Follow a GitHub repository's stars, open issues, and pull requests.
