@@ -1,0 +1,17 @@
+sdk/
+work/
+keys/
+*.apk*
+__pycache__/
+tools/
+build/
+.gradle/
+.kotlin/
+local.properties
+.idea/
+*.jks
+*.keystore
+*.p12
+*.pem
+.env*
+*.iml

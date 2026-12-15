@@ -1,0 +1,59 @@
+de.local.blackiconpack/de.local.blackiconpack.Main	Aether	pack
+com.amazon.alexa.calendar.app/com.amazon.alexa.calendar.app.CalendarActivity	Alexa Calendar	ic_aedc9e6a44a9e7c6
+com.amazon.dee.app/com.amazon.dee.app.icon_alias.ClassicIconAlias	Amazon Alexa	ic_9a234b0313e4cde9
+com.amazon.tahoe/com.amazon.tahoe.ui.activities.ProfilePickerActivity	Amazon Kids+	ic_a8d9c2fdb9dbae93
+com.amazon.spiderpork/com.amazon.spiderpork.activities.MainActivity	Amazon Luna	ic_4ffc04563c6a0b4c
+com.amazon.mp3/com.amazon.mp3.client.activity.LauncherActivity	Amazon Music	ic_899bae516f3f34b9
+com.amazon.clouddrive.photos/com.amazon.photos.activity.LauncherActivity	Amazon Photos	ic_fd2fa3abc4a76265
+com.amazon.windowshop/com.amazon.silk.silo.SiloShortcutActivity	Amazon Shopping	ic_07954e8a4997c1ca
+com.amazon.cloud9/com.amazon.cloud9.browsing.BrowserActivity	Amazon Silk	ic_8098b83865041741
+com.audible.application.kindle/com.audible.application.MainLauncher	Audible	ic_a38f2cd2f1e04433
+com.amazonaws.quicksight.mobile/com.amazonaws.quicksight.mobile.MainActivity	AWS Quick	ic_221fe770e1208b68
+com.x8bit.bitwarden/com.x8bit.bitwarden.MainActivity	Bitwarden	ic_66b5eb8030853b80
+com.brave.browser/com.google.android.apps.chrome.Main	Brave	ic_997601fcb54edf8c
+com.google.android.calculator/com.android.calculator2.Calculator	Calculator	ic_cb5bcc2a19420fe3
+com.google.android.calendar/com.android.calendar.AllInOneActivity	Calendar	ic_62a676abe3e230a6
+com.amazon.tabletcamerax/com.amazon.tabletcamerax.CameraXMainActivity	Camera	ic_681568c95296cf5e
+com.openai.chatgpt/com.openai.chatgpt.MainActivity	ChatGPT	ic_c67a67d62876443f
+com.android.chrome/com.google.android.apps.chrome.Main	Chrome	ic_dd6be867ae140b69
+com.google.android.deskclock/com.android.deskclock.DeskClock	Clock	ic_2828d24fa38afaba
+com.google.android.contacts/com.android.contacts.activities.PeopleActivity	Contacts	ic_b41276b189a42545
+com.google.android.apps.docs.editors.docs/com.google.android.apps.docs.app.NewMainProxyActivity	Docs	ic_6e7c45f3e063bebc
+com.dolby.daxappui2/com.dolby.daxappui2.MainActivity	Dolby Atmos	ic_c628bb34d7b41233
+com.google.android.apps.docs/com.google.android.apps.docs.app.NewMainProxyActivity	Drive	ic_f2e24a0f9d74cdb6
+com.google.android.apps.nbu.files/com.google.android.apps.nbu.files.home.HomeActivity	Files	ic_9e16ec2d1282f986
+com.google.android.apps.adm/com.google.android.apps.adm.activities.MainActivity	Find Hub	ic_aeecda1ef4b7f364
+com.github.android/com.github.android.main.MainActivity	GitHub	ic_db8427da43673805
+com.google.android.gm/com.google.android.gm.ConversationListActivityGmail	Gmail	ic_24703b97bb6ea4eb
+com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchActivity	Google	ic_2eb972e0121cdf04
+com.google.android.videos/com.google.android.videos.GoogleTvEntryPoint	Google TV	ic_0fa36795b0abe352
+com.amazon.csapp/com.amazon.csapp.activity.CSLandingActivity	Help & Feedback	ic_e8d48d560fcdb2a0
+com.italiano.iglass/com.italiano.iglass.MainActivity	iGlass Icons	ic_382a6c23da86d1e4
+com.amazon.kindle/com.amazon.kindle.UpgradePage	Kindle	ic_56b4f1c36e9482fc
+org.kustom.widget/org.kustom.widget.picker.WidgetPicker	KWGT	ic_b76d2fc762e2360c
+org.localsend.localsend_app/org.localsend.localsend_app.MainActivity	LocalSend	ic_31b99105fa4333ce
+com.google.android.apps.maps/com.google.android.maps.MapsActivity	Maps	ic_21ddf2293955f398
+com.google.android.apps.tachyon/com.google.android.apps.tachyon.MainActivity	Meet	ic_ad4e5e743a893e39
+com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity	Messages	ic_08eec47d88e7f747
+com.candl.chronos/com.candl.chronos.MainActivity	Month	ic_8bf823847dbb7a34
+app.morphe.manager/app.morphe.manager.MainActivity_Default	Morphe	ic_d613d6c09265a1f3
+com.nextcloud.client/com.nmc.android.ui.LauncherActivity	Nextcloud	ic_aff92e12e5821621
+md.obsidian/md.obsidian.MainActivity	Obsidian	ic_8cffe812e75aa0c2
+com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity	Photos	ic_fb2c42e5707db5b3
+com.android.vending/com.android.vending.AssetBrowserActivity	Play Store	ic_e8604bad9b9e6fa7
+com.amazon.avod/com.amazon.avod.client.activity.SplashScreenActivity	Prime Video	ic_ab982b3e746e6c92
+com.carriez.flutter_hbb/com.carriez.flutter_hbb.MainActivity	RustDesk	ic_25e94ed16c6d8cf9
+com.android.settings/com.android.settings.Settings	Settings	ic_2e04e774d176e940
+com.google.android.apps.docs.editors.sheets/com.google.android.apps.docs.app.NewMainProxyActivity	Sheets	ic_5e3ea7bfeacb53a8
+ginlemon.flowerfree/ginlemon.flower.HomeScreen	Smart Launcher	ic_dd8fc8da9c3948a8
+pl.solidexplorer2/pl.solidexplorer.SolidExplorer	Solid Explorer	ic_40d800a714baec1c
+com.steadfastinnovation.android.projectpapyrus/com.steadfastinnovation.android.projectpapyrus.application.HeadlessMainActivity	Squid	ic_dba77962429867b2
+com.stremio.one/com.stremio.android.MainActivity	Stremio	ic_d791d17ab605ef16
+com.github.catfriend1.syncthingandroid/com.nutomic.syncthingandroid.onboarding.OnboardingActivity	Syncthing-Fork	ic_3bdbdf1c096f78c6
+com.server.auditor.ssh.client/com.server.auditor.ssh.client.navigation.MainActivity	Termius	ic_12e3bdeb4d1c4a07
+com.amazon.dags.tableteducation/com.amazon.silk.silo.SiloShortcutActivity	Tips	ic_47839ed0a27a0766
+com.google.android.apps.accessibility.voiceaccess/com.google.android.apps.accessibility.voiceaccess.activities.LaunchActivity	Voice Access	ic_a2741d676efe3e9d
+com.wireguard.android/com.wireguard.android.activity.MainActivity	WireGuard	ic_2f8199f15cb64f00
+com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity	YouTube	ic_355c6eb34c4e5a24
+com.google.android.apps.youtube.kids/com.google.android.apps.youtube.kids.splash.SplashScreenActivity	YT Kids	ic_a69ef349f91d7ccb
+com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.activities.MusicActivity	YT Music	ic_ca40a8cea7aa4bd5

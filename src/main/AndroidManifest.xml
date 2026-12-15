@@ -1,0 +1,87 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<uses-permission android:name="android.permission.READ_CALENDAR"/>
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+<uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+<queries><intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent></queries>
+<application android:usesCleartextTraffic="false" android:label="Aether" android:theme="@style/Aether" android:icon="@drawable/pack" android:allowBackup="false" android:supportsRtl="true">
+<activity android:name=".Main" android:exported="true" android:windowSoftInputMode="adjustResize">
+<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="com.anddoes.launcher.THEME"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="org.adw.launcher.THEMES"/>
+                <action android:name="com.novalauncher.THEME"/>
+                <action android:name="com.teslacoilsw.launcher.THEME"/>
+                <action android:name="com.anddoes.launcher.THEME"/>
+                <action android:name="com.fede.launcher.THEME_ICONPACK"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+
+<activity android:name=".Configure" android:exported="true">
+<intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/></intent-filter>
+</activity>
+<receiver android:name=".PinResult" android:exported="false"/>
+<receiver android:name=".Month" android:exported="false" android:label="Monatskalender">
+<intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/><action android:name="android.intent.action.LOCALE_CHANGED"/></intent-filter>
+<intent-filter><action android:name="android.intent.action.PROVIDER_CHANGED"/><data android:scheme="content" android:host="com.android.calendar"/></intent-filter>
+<meta-data android:name="android.appwidget.provider" android:resource="@xml/month"/></receiver>
+<receiver android:name=".DateTile" android:exported="false" android:label="Kompaktes Datum">
+<intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/><action android:name="android.intent.action.LOCALE_CHANGED"/></intent-filter>
+<intent-filter><action android:name="android.intent.action.PROVIDER_CHANGED"/><data android:scheme="content" android:host="com.android.calendar"/></intent-filter>
+<meta-data android:name="android.appwidget.provider" android:resource="@xml/datetile"/></receiver>
+<receiver android:name=".Agenda" android:exported="false" android:label="Tagesagenda">
+<intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/><action android:name="android.intent.action.LOCALE_CHANGED"/></intent-filter>
+<intent-filter><action android:name="android.intent.action.PROVIDER_CHANGED"/><data android:scheme="content" android:host="com.android.calendar"/></intent-filter>
+<meta-data android:name="android.appwidget.provider" android:resource="@xml/agenda"/></receiver>
+<receiver android:name=".Week" android:exported="false" android:label="Wochenkalender">
+<intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/><action android:name="android.intent.action.LOCALE_CHANGED"/></intent-filter>
+<intent-filter><action android:name="android.intent.action.PROVIDER_CHANGED"/><data android:scheme="content" android:host="com.android.calendar"/></intent-filter>
+<meta-data android:name="android.appwidget.provider" android:resource="@xml/week"/></receiver>
+<service android:name=".SessionAccess" android:label="Aether · Musiksteuerung" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+<intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter>
+<meta-data android:name="android.service.notification.default_filter_types" android:value="0"/>
+</service>
+<receiver android:name=".Digital" android:exported="false" android:label="Digitaluhr">
+ <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/></intent-filter>
+ <meta-data android:name="android.appwidget.provider" android:resource="@xml/digital"/></receiver>
+<receiver android:name=".Notes" android:exported="false" android:label="Quick Notes">
+ <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/></intent-filter>
+ <meta-data android:name="android.appwidget.provider" android:resource="@xml/notes"/></receiver>
+<receiver android:name=".Tasks" android:exported="false" android:label="To-do">
+ <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/></intent-filter>
+ <meta-data android:name="android.appwidget.provider" android:resource="@xml/tasks"/></receiver>
+<receiver android:name=".Focus" android:exported="false" android:label="Pomodoro">
+ <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/></intent-filter>
+ <meta-data android:name="android.appwidget.provider" android:resource="@xml/focus"/></receiver>
+<receiver android:name=".Countdown" android:exported="false" android:label="Countdown">
+ <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/></intent-filter>
+ <meta-data android:name="android.appwidget.provider" android:resource="@xml/countdown"/></receiver>
+<receiver android:name=".Weather" android:exported="false" android:label="Wetter">
+ <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/></intent-filter>
+ <meta-data android:name="android.appwidget.provider" android:resource="@xml/weather"/></receiver>
+<receiver android:name=".Player" android:exported="false" android:label="Musikplayer">
+ <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/></intent-filter>
+ <meta-data android:name="android.appwidget.provider" android:resource="@xml/player"/></receiver>
+<receiver android:name=".Battery" android:exported="false" android:label="Akku">
+ <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/></intent-filter>
+ <meta-data android:name="android.appwidget.provider" android:resource="@xml/battery"/></receiver>
+<receiver android:name=".Monitor" android:exported="false" android:label="System Monitor">
+ <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/></intent-filter>
+ <meta-data android:name="android.appwidget.provider" android:resource="@xml/monitor"/></receiver>
+<receiver android:name=".Network" android:exported="false" android:label="Network Monitor">
+ <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/></intent-filter>
+ <meta-data android:name="android.appwidget.provider" android:resource="@xml/network"/></receiver>
+<receiver android:name=".Actions" android:exported="false" android:label="Quick Actions">
+ <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/></intent-filter>
+ <meta-data android:name="android.appwidget.provider" android:resource="@xml/actions"/></receiver>
+<receiver android:name=".Github" android:exported="false" android:label="GitHub">
+ <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/></intent-filter>
+ <meta-data android:name="android.appwidget.provider" android:resource="@xml/github"/></receiver>
+<receiver android:name=".Apps" android:exported="false" android:label="App Launcher">
+ <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/></intent-filter>
+ <meta-data android:name="android.appwidget.provider" android:resource="@xml/apps"/></receiver>
+</application></manifest>
