@@ -18,6 +18,8 @@ data class Lines(
     val main: String,
     val bottom: String = "",
     val progress: Float? = null,
+    val condition: Int? = null,
+    val daylight: Boolean = true,
 )
 
 val remote = setOf(9, 16)
@@ -139,7 +141,7 @@ private fun weather(city: String): Lines {
                 place.getDouble("latitude") +
                 "&longitude=" +
                 place.getDouble("longitude") +
-                "&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=2"
+                "&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=2"
         )
     val now = json.getJSONObject("current")
     val daily = json.getJSONObject("daily")
@@ -156,6 +158,8 @@ private fun weather(city: String): Lines {
             temp("max", 1) +
             " / " +
             temp("min", 1),
+        condition = now.getInt("weather_code"),
+        daylight = now.getInt("is_day") == 1,
     )
 }
 
@@ -205,6 +209,8 @@ fun Context.reading(k: Int, s: Style): Lines {
         (if (stale) "Veraltet · " else "") + j.getString("title"),
         j.getString("value"),
         if (k == 9 && !s.yes("forecast")) bottom.substringBefore("  |") else bottom,
+        condition = j.optInt("condition", -1).takeIf { it >= 0 },
+        daylight = j.optBoolean("daylight", true),
     )
 }
 
@@ -236,6 +242,8 @@ fun Context.download(k: Int, s: Style): Lines {
         .putString(
             sourceKey(k, s),
             JSONObject()
+                .put("condition", line.condition)
+                .put("daylight", line.daylight)
                 .put("title", line.top)
                 .put("value", line.main)
                 .put("detail", line.bottom)

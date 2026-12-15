@@ -212,6 +212,7 @@ fun Content(all: List<Logo>, resume: Int, wide: Boolean, short: Boolean, narrow:
             }
         }
         DividerLine()
+        UpdateBanner(resume, tab != 5) { tab = 5 }
         Crossfade(tab, Modifier.weight(1f), label = "Seite") { page ->
             when (page) {
                 0 ->
@@ -231,7 +232,7 @@ fun Content(all: List<Logo>, resume: Int, wide: Boolean, short: Boolean, narrow:
                 2 -> pages.SaveableStateProvider("widgets") { Browser(resume, openWidgets) }
                 3 -> Requests(all, resume)
                 4 -> AppSettings(resume)
-                else -> About(all.size)
+                else -> About(all.size, resume)
             }
         }
     }
@@ -587,7 +588,7 @@ fun Requests(all: List<Logo>, resume: Int) {
 }
 
 @Composable
-fun About(count: Int) {
+fun About(count: Int, resume: Int) {
     val c = LocalContext.current
     Column(
         Modifier.verticalScroll(rememberScrollState()).padding(vertical = 24.dp),
@@ -602,6 +603,8 @@ fun About(count: Int) {
         Text(
             "Version ${c.packageManager.getPackageInfo(c.packageName,0).versionName}  ·  $count Icons  ·  ${titles.size} Widgets"
         )
+        DividerLine()
+        UpdatePanel(resume)
         DividerLine()
         Text("Weiße Originalmotive auf tiefem Schwarz. Entwickelt für Smart Launcher 6.")
         Text(

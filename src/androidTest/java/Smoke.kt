@@ -29,6 +29,41 @@ class Smoke : Instrumentation() {
         val report = Bundle()
         try {
             val c = targetContext
+            check(isNewer("3.10", "3.9") && isNewer("3.4.1", "3.4"))
+            check(!isNewer("3.4", "3.4.0") && !isNewer("3.4-beta", "3.3"))
+            val symbols =
+                listOf(0, 0, 1, 2, 3, 45, 51, 61, 71, 95).mapIndexed { i, code ->
+                    val bitmap =
+                        android.graphics.Bitmap.createBitmap(
+                            100,
+                            100,
+                            android.graphics.Bitmap.Config.ARGB_8888,
+                        )
+                    android.graphics.Canvas(bitmap).weatherSymbol(code, i != 1 && i != 3)
+                    bitmap
+                }
+            symbols.forEachIndexed { index, bitmap ->
+                check(symbols.take(index).none { it.sameAs(bitmap) })
+            }
+            report.putString("symbols", "10 distinct day/night and weather symbols")
+            val live = githubRelease()
+            val localVersion =
+                c.packageManager.getPackageInfo(c.packageName, 0).versionName.orEmpty()
+            val apkFile = kotlinx.coroutines.runBlocking { c.downloadRelease(live) }
+            try {
+                val verified = c.verifyPackage(apkFile, live)
+                check(c.isUpgrade(verified) == isNewer(live.version, localVersion))
+                check(c.installIntent(apkFile).data?.scheme == "content")
+                check(
+                    runCatching { c.verifyPackage(apkFile, live.copy(version = "0.0")) }.isFailure
+                )
+                report.putString(
+                    "updater",
+                    "Verified release ${live.version}, installed $localVersion, upgrade: ${c.isUpgrade(verified)}",
+                )
+            } finally {
+                apkFile.delete()
+            }
             val all = c.logos()
             val installed =
                 c.packageManager.queryIntentActivities(

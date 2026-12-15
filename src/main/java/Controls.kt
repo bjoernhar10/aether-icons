@@ -382,6 +382,8 @@ fun Specific(k: Int, s: Style, update: (Style) -> Unit, refresh: () -> Unit) {
             set("interval", intervals[it])
         }
     }
+    if (k == 9 || k == 11)
+        Setting(if (k == 9) "Wettersymbol" else "Akkusymbol", s.yes("symbol")) { set("symbol", it) }
     if (k != 4) Setting("Kopfzeile", s.yes("header")) { set("header", it) }
     if (k in listOf(5, 6, 8, 9, 11, 12, 14, 16))
         Setting(if (k == 11) "Ladebalken" else "Zusatzzeile", s.yes("detail")) { set("detail", it) }

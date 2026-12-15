@@ -111,6 +111,18 @@ fun Context.utility(k: Int, s: Style, width: Int, height: Int, d: Float, widget:
         }
         return bitmap
     }
+    val symbol =
+        s.yes("symbol") &&
+            ((k == 9 && info.condition != null) || (k == 11 && info.progress != null))
+    val side = if (symbol) unit * (if (k == 9) .49f else .39f) else 0f
+    if (symbol) {
+        canvas.save()
+        canvas.translate(w - inset - side, h * .47f - side / 2)
+        canvas.scale(side / 100, side / 100)
+        if (k == 9) canvas.weatherSymbol(requireNotNull(info.condition), info.daylight)
+        else canvas.batterySymbol(requireNotNull(info.progress))
+        canvas.restore()
+    }
     var start = inset
     if (k == 10 && s.yes("art")) {
         val art = controllers().firstOrNull()?.metadata?.description?.iconBitmap
@@ -129,9 +141,10 @@ fun Context.utility(k: Int, s: Style, width: Int, height: Int, d: Float, widget:
         text(
             info.main,
             .47f,
-            if (k in listOf(5, 6, 10, 14)) .135f else .245f,
+            if (k == 9 && info.condition != null) .30f
+            else if (k in listOf(5, 6, 10, 14)) .135f else .245f,
             start,
-            w - inset - start,
+            w - inset - start - side,
         )
     if (k == 10 && controllers().isEmpty()) {
         text("Medien-App starten oder Zugriff prüfen", .79f, .075f, color = sub)

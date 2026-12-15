@@ -8,7 +8,7 @@ A monochrome icon pack and widget suite for Android. Aether pairs white app logo
 
 ## What you can do
 
-- Browse **59 icons**, search by app or package name, and tap an icon for a larger preview. Export missing launcher mappings as XML from **Anfragen**.
+- Browse **83 icons**, search by app or package name, and tap an icon for a larger preview. Export missing launcher mappings as XML from **Anfragen**.
 - Search widgets, preview changes, and adjust size, transparency, typeface, spacing, and borders. Aether stores each placed widget's settings separately.
 - Keep notes and tasks on your device. Use the same list name across widgets to share their entries.
 - Choose a city or coordinates for [Open-Meteo](https://open-meteo.com/) forecasts. Follow a GitHub repository's stars, open issues, and pull requests.
@@ -29,7 +29,7 @@ Screenshots from an Android 16 tablet. The app interface is in German. Calendar 
 | --- | --- |
 | Time and date | Digital clock, monthly calendar, compact date, daily agenda, weekly calendar |
 | Productivity | Quick Notes, to-do list, Pomodoro timer, countdown, quick actions, app launcher |
-| Weather | Current weather, daily high and low, optional next-day forecast |
+| Weather | Day and night weather symbols, daily high and low, optional next-day forecast |
 | Media | Music player with album art and playback controls |
 | System | Battery, system monitor |
 | Network | Network monitor, GitHub repository |
@@ -43,13 +43,21 @@ Screenshots from an Android 16 tablet. The app interface is in German. Calendar 
 
 The widgets use Android RemoteViews and work without KWGT. Icon packs require a compatible launcher. Android may defer background updates and timer transitions to save power.
 
+## Updates
+
+Version 3.5 adds in-app updates. Install it once from [Releases](https://github.com/bjoernhar10/aether-icons/releases/latest). Open **Über → App-Updates** to check manually or turn automatic checks on or off.
+
+By default, Aether checks the public GitHub Releases API about every 12 hours. An in-app banner announces new stable versions. Downloads require a tap. Aether verifies the size, SHA-256 digest, Android package, version and signing certificate before handing the APK to Android. You may need to allow installations from Aether, then return to the app and confirm the installation.
+
+For maintainers, publish a stable release tagged `vX.Y` or `vX.Y.Z` with a signed asset named `Aether-X.Y.apk` or `Aether-X.Y.Z.apk`. Match the Android version name to the tag without the leading v, increment the version code and use the same release key. The updater requires a GitHub-provided SHA-256 asset digest.
+
 ## Privacy and permissions
 
 Aether contains no advertising or analytics. Notes and tasks use Room. Widget preferences use DataStore.
 
 - **Calendar** access is optional and read-only. Enable it to show events.
 - **Media controls** require notification access to discover active Android media sessions. Playback controls and artwork depend on the media app.
-- **Network access** supports weather and GitHub requests. The weather widget uses a manually entered location. Signal strength and VPN visibility depend on Android.
+- **Network access** supports weather, GitHub widgets and release checks. The weather widget uses a manually entered location. Signal strength and VPN visibility depend on Android.
 - **GitHub** works without signing in for public repositories. Optional token controls are inside the GitHub widget editor. A saved token is encrypted using Android Keystore and shared by widgets that opt in.
 
 ## Build from source
