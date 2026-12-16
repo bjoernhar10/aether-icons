@@ -18,6 +18,7 @@ data class Lines(
     val main: String,
     val bottom: String = "",
     val progress: Float? = null,
+    val charging: Boolean = false,
     val condition: Int? = null,
     val daylight: Boolean = true,
 )
@@ -196,18 +197,20 @@ fun Context.reading(k: Int, s: Style): Lines {
     val value =
         cache().getString(sourceKey(k, s), null)
             ?: return Lines(
-                titles.getValue(k),
-                if (s.opt("source").isBlank()) "Quelle wählen" else "Aktualisieren",
-                "Zum Einrichten antippen",
+                s.title(k),
+                if (s.opt("source").isBlank()) s.tr("Quelle wählen") else s.tr("Aktualisieren"),
+                s.tr("Zum Einrichten antippen"),
             )
     val j = JSONObject(value)
-    val bottom = j.getString("detail")
+    val bottom =
+        s.tr(j.getString("detail")).replace("Morgen", s.tr("Morgen")).replace("T: ", s.tr("T: "))
     val time = j.optLong("at", 0L)
     val age = System.currentTimeMillis() - time
     val stale = age > s.num("interval", 30) * 120000L
     return Lines(
-        (if (stale) "Veraltet · " else "") + j.getString("title"),
-        j.getString("value"),
+        (if (stale) s.tr("Veraltet · ") else "") +
+            (if (k == 9) s.weatherTitle(j.getString("title")) else j.getString("title")),
+        s.tr(j.getString("value")),
         if (k == 9 && !s.yes("forecast")) bottom.substringBefore("  |") else bottom,
         condition = j.optInt("condition", -1).takeIf { it >= 0 },
         daylight = j.optBoolean("daylight", true),
@@ -251,7 +254,7 @@ fun Context.download(k: Int, s: Style): Lines {
                 .toString(),
         )
         .apply()
-    return line
+    return reading(k, s)
 }
 
 fun Context.schedule(id: Int, k: Int) {

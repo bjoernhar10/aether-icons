@@ -20,7 +20,10 @@ import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
 
 class Smoke : Instrumentation() {
+    private var exerciseDock = false
+
     override fun onCreate(arguments: Bundle?) {
+        exerciseDock = arguments?.getString("dockKey") == "true"
         super.onCreate(arguments)
         start()
     }
@@ -29,6 +32,21 @@ class Smoke : Instrumentation() {
         val report = Bundle()
         try {
             val c = targetContext
+            check(dockKeyTarget("bar", true) == "drawer")
+            check(dockKeyTarget("drawer", true) == "hide")
+            check(dockKeyTarget("hidden", false) == "keyboard")
+            check(dockKeyTarget("keyboard", false) == "hide")
+            if (exerciseDock) {
+                check(DockConfig(c).enabled() && c.usageAllowed())
+                repeat(2) {
+                    c.commandDock(DOCK_KEY)
+                    Thread.sleep(1100)
+                    sendStatus(2, Bundle().apply { putInt("press", it + 1) })
+                    Thread.sleep(1400)
+                }
+                finish(Activity.RESULT_OK, report)
+                return
+            }
             check(isNewer("3.10", "3.9") && isNewer("3.4.1", "3.4"))
             check(!isNewer("3.4", "3.4.0") && !isNewer("3.4-beta", "3.3"))
             val symbols =
@@ -97,6 +115,159 @@ class Smoke : Instrumentation() {
                 check(!image.sameAs(c.render(2, agenda.copy(events = false), 720, 286, 2f)))
                 report.putString("calendar", "Read OK, today has events: ${entries.isNotEmpty()}")
             }
+            val en = Style(lang = 2)
+            val de = Style(lang = 1)
+            check(en.weatherTitle("Zell am Harmersbach · Nebel") == "Zell am Harmersbach · Fog")
+            check(de.weatherTitle("Zell am Harmersbach · Nebel") == "Zell am Harmersbach · Nebel")
+            check(Style(lang = 0).locale == java.util.Locale.getDefault())
+            val before = Language.global
+            try {
+                for (global in listOf(1, 2, 0)) {
+                    Language.global = global
+                    check(Style().locale == Language.locale(global))
+                    check(en.locale.language == "en" && de.locale.language == "de")
+                }
+                for (k in providers.keys) for (code in -1..2) {
+                    val style = Style(lang = code)
+                    check(decode(style.encode()).lang == code)
+                    check(c.render(k, style, 410, 200, 1f).width == 410)
+                }
+            } finally {
+                Language.global = before
+            }
+            report.putString("languages", "68 widget renders, inherited/system/de/en, fog OK")
+            val battery = c.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+            val charging =
+                battery?.getIntExtra("status", -1) ==
+                    android.os.BatteryManager.BATTERY_STATUS_CHARGING
+            check(c.live(11, en).charging == charging)
+            fun batteryImage(on: Boolean) =
+                android.graphics.Bitmap.createBitmap(
+                        100,
+                        100,
+                        android.graphics.Bitmap.Config.ARGB_8888,
+                    )
+                    .apply { android.graphics.Canvas(this).batterySymbol(.5f, on) }
+            check(!batteryImage(true).sameAs(batteryImage(false)))
+            report.putString("charging", "Live charging=$charging, distinct symbol states")
+            val apps = c.dockApps()
+            check(apps.isNotEmpty() && apps.all { it.id != 0 })
+            val tap = AmazonDockTap()
+            fun meta(action: Int, repeat: Int = 0) =
+                android.view.KeyEvent(
+                    100L,
+                    150L,
+                    action,
+                    117,
+                    repeat,
+                    android.view.KeyEvent.META_META_ON,
+                    66,
+                    125,
+                )
+            check(tap.accept(meta(0), false) == AmazonDockTap.Result.PASS)
+            check(tap.accept(meta(0), true) == AmazonDockTap.Result.CONSUME)
+            check(tap.accept(meta(1), true) == AmazonDockTap.Result.TOGGLE)
+            check(tap.accept(meta(1), true) == AmazonDockTap.Result.PASS)
+            tap.accept(meta(0), true)
+            tap.accept(android.view.KeyEvent(0, android.view.KeyEvent.KEYCODE_D), false)
+            check(tap.accept(meta(1), true) == AmazonDockTap.Result.CONSUME)
+            tap.accept(meta(0), true)
+            tap.accept(meta(0, 1), true)
+            check(tap.accept(meta(1), true) == AmazonDockTap.Result.CONSUME)
+            report.putString("amazon", "Synthetic left Meta tap, other device, chord and repeat OK")
+            val home = c.homeActivity()
+            check(home != null)
+            for (m in 0..2) for (trigger in 0..2) {
+                val data = mapOf("mode" to m, "trigger" to trigger)
+                val onlyHome = DockConfig(c, data + ("homeOnly" to true))
+                check(
+                    onlyHome.restingWindow(true) == "bar" &&
+                        onlyHome.restingWindow(false) == "hidden"
+                )
+                val original = DockConfig(c, data)
+                check(
+                    original.restingWindow(false) ==
+                        when {
+                            m == 0 -> "bar"
+                            trigger != 2 -> "handle"
+                            else -> "hidden"
+                        }
+                )
+            }
+            report.putString(
+                "home",
+                "All 9 combinations OK, launcher " + home.flattenToShortString(),
+            )
+            val model = DockConfig(c, mapOf("keys" to true))
+            check(
+                model.matches(
+                    android.view.KeyEvent(
+                        1L,
+                        1L,
+                        0,
+                        android.view.KeyEvent.KEYCODE_D,
+                        0,
+                        android.view.KeyEvent.META_ALT_ON or android.view.KeyEvent.META_CTRL_ON,
+                    )
+                )
+            )
+            check(!model.matches(android.view.KeyEvent(0, android.view.KeyEvent.KEYCODE_SPACE)))
+            var dockFailure: Throwable? = null
+            runOnMainSync {
+                try {
+                    for (edge in 0..3) for (long in listOf(520, 1150)) {
+                        val d =
+                            DockConfig(
+                                c,
+                                mapOf(
+                                    "pins" to apps.take(16).joinToString("|") { it.component },
+                                    "edge" to edge,
+                                    "names" to true,
+                                    "size" to 56,
+                                    "pad" to 6,
+                                    "stroke" to 2,
+                                    "gap" to 10,
+                                    "gray" to 25,
+                                    "opacity" to 70,
+                                    "radius" to 20,
+                                ),
+                            )
+                        val v = c.dockBar(d, apps, emptyList(), long) {}
+                        val w = if (d.vertical) c.dp(d.thickness) else long
+                        val h = if (d.vertical) long else c.dp(d.thickness)
+                        fun exact(x: Int) =
+                            View.MeasureSpec.makeMeasureSpec(x, View.MeasureSpec.EXACTLY)
+                        v.measure(exact(w), exact(h))
+                        v.layout(0, 0, w, h)
+                        val icon =
+                            (((v as FrameLayout).getChildAt(0) as LinearLayout).getChildAt(2)
+                                    as LinearLayout)
+                                .getChildAt(0)
+                        check(icon.width == c.dp(56) && icon.height == c.dp(56))
+                        check(icon.left >= 0 && icon.right <= (icon.parent as View).width)
+                        val target =
+                            android.graphics.Bitmap.createBitmap(
+                                w,
+                                h,
+                                android.graphics.Bitmap.Config.ARGB_8888,
+                            )
+                        v.draw(android.graphics.Canvas(target))
+                        check(target.getPixel(w / 2, h / 2) != 0)
+                    }
+                    val root = c.drawerView(model, apps, 800, "Aether", {}, {})
+                    val grid = root.getChildAt(1) as GridView
+                    check(grid.count in 1 until apps.size)
+                    ((root.getChildAt(0) as LinearLayout).getChildAt(0) as EditText).setText("")
+                    check(grid.count == apps.size)
+                } catch (t: Throwable) {
+                    dockFailure = t
+                }
+            }
+            dockFailure?.let { throw it }
+            report.putString(
+                "dock",
+                "8 dock layouts, mapped apps, drawer filter, shortcut matching OK",
+            )
             val configs =
                 listOf(
                     Style(),
@@ -202,6 +373,12 @@ class Smoke : Instrumentation() {
             report.putString("local", "Room CRUD + timer + TextClock OK")
             for ((kind, source) in listOf(9 to "Berlin", 16 to "JetBrains/kotlin")) {
                 val result = c.download(kind, Style().set("source", source))
+                if (kind == 9 && result.condition != null) {
+                    val weatherStyle = Style(lang = 2, font = 125).set("source", source)
+                    for ((w, h) in listOf(240 to 125, 320 to 190, 610 to 210)) {
+                        check(c.render(9, weatherStyle, w, h, 1f).height == h)
+                    }
+                }
                 report.putString("source$kind", result.main)
             }
             val example = c.logos().first { it.name == "Aether" }

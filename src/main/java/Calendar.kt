@@ -8,7 +8,6 @@ import android.text.TextUtils
 import java.time.*
 import java.time.format.DateTimeFormatter
 import java.time.temporal.TemporalAdjusters
-import java.util.Locale
 import kotlin.math.*
 import org.json.JSONObject
 
@@ -45,7 +44,7 @@ data class Style(
     val border: Int = 0,
     val sunday: Boolean = false,
     val numeric: Boolean = false,
-    val lang: Int = 1,
+    val lang: Int = -1,
     val calendar: Long = -1,
     val events: Boolean = false,
     val offset: Int = 0,
@@ -72,18 +71,14 @@ data class Style(
             .put("s", sunday)
             .put("n", numeric)
             .put("l", lang)
+            .put("languageVersion", 1)
             .put("c", calendar)
             .put("e", events)
             .put("o", offset)
             .toString()
 
     val locale
-        get() =
-            when (lang) {
-                1 -> Locale.GERMAN
-                2 -> Locale.ENGLISH
-                else -> Locale.getDefault()
-            }
+        get() = Language.locale(lang)
 }
 
 fun decode(text: String?): Style {
@@ -95,7 +90,7 @@ fun decode(text: String?): Style {
         j.optInt("border", 0),
         j.optBoolean("s"),
         j.optBoolean("n"),
-        j.optInt("l", 1),
+        j.optInt("l", -1),
         j.optLong("c", -1),
         j.optBoolean("e"),
         j.optInt("o", 0),
@@ -134,7 +129,6 @@ fun Context.entries(start: LocalDate, end: LocalDate, s: Style): List<Entry> {
     ContentUris.appendId(uri, end.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli())
     val filter = if (s.calendar < 0) "visible=1" else "calendar_id=?"
     val args = if (s.calendar < 0) null else arrayOf(s.calendar.toString())
-    val german = s.locale.language == "de"
     return buildList {
         contentResolver
             .query(
@@ -155,7 +149,7 @@ fun Context.entries(start: LocalDate, end: LocalDate, s: Style): List<Entry> {
                         val fmt = DateTimeFormatter.ofPattern("HH:mm")
                         val time =
                             if (all) {
-                                if (german) "Ganztägig" else "All day"
+                                s.tr("Ganztägig")
                             } else
                                 (if (d > a.toLocalDate()) "00:00" else a.format(fmt)) +
                                     " – " +
@@ -163,8 +157,7 @@ fun Context.entries(start: LocalDate, end: LocalDate, s: Style): List<Entry> {
                         add(
                             Entry(
                                 d,
-                                c.getString(2)?.takeIf { it.isNotBlank() }
-                                    ?: if (german) "Ohne Titel" else "Untitled",
+                                c.getString(2)?.takeIf { it.isNotBlank() } ?: s.tr("Ohne Titel"),
                                 time,
                             )
                         )
@@ -186,7 +179,6 @@ fun Context.render(
     if (k >= 4) return utility(k, s, width, height, density, widget)
     val today = LocalDate.now()
     val locale = s.locale
-    val de = locale.language == "de"
     fun LocalDate.str(pattern: String) = format(DateTimeFormatter.ofPattern(pattern, locale))
     fun LocalDate.monthText() = str(if (s.numeric) "MM/yyyy" else "MMMM yyyy")
     fun LocalDate.shortDay() = str("EEE").take(2)
@@ -332,7 +324,7 @@ fun Context.render(
                 head * .53f - r * .7f,
             )
             text(
-                if (s.numeric) today.str("dd.MM.yyyy") else if (de) "Heute" else "Today",
+                if (s.numeric) today.str(s.tr("dd.MM.yyyy")) else s.tr("Heute"),
                 x + r * 2,
                 head * .53f,
                 size,
@@ -344,11 +336,10 @@ fun Context.render(
             if (items.isEmpty()) {
                 val msg =
                     when {
-                        !s.events -> if (de) "Termine ausgeblendet" else "Events hidden"
-                        !enabled -> if (de) "Kalenderzugriff erlauben" else "Allow calendar access"
-                        query.isFailure ->
-                            if (de) "Kalender nicht verfügbar" else "Calendar unavailable"
-                        else -> if (de) "Keine Termine heute" else "No events today"
+                        !s.events -> s.tr("Termine ausgeblendet")
+                        !enabled -> s.tr("Kalenderzugriff erlauben")
+                        query.isFailure -> s.tr("Kalender nicht verfügbar")
+                        else -> s.tr("Keine Termine heute")
                     }
                 text(msg, w / 2, (h + head) / 2, size * .9f, w * .86f)
             } else {

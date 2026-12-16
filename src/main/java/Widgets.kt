@@ -30,7 +30,11 @@ class Weather : Provider(9)
 
 class Player : Provider(10)
 
-class Battery : Provider(11)
+class Battery : Provider(11) {
+    override fun onEnabled(c: Context) = c.batteryWatch()
+
+    override fun onDisabled(c: Context) = c.batteryWatch()
+}
 
 class Monitor : Provider(12)
 
@@ -136,7 +140,7 @@ fun Context.makeView(id: Int, k: Int, s: Style, outerW: Int, outerH: Int): Remot
             R.id.nav,
         )) view.setViewVisibility(area, 8)
     view.setImageViewBitmap(R.id.surface, bitmap)
-    view.setContentDescription(R.id.surface, titles.getValue(k) + " " + java.time.LocalDate.now())
+    view.setContentDescription(R.id.surface, s.title(k) + " " + java.time.LocalDate.now())
     val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
     val config =
         PendingIntent.getActivity(

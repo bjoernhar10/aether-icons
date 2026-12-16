@@ -60,6 +60,8 @@ com.italiano.iglass/com.italiano.iglass.MainActivity	iGlass Icons	ic_382a6c23da8
 de.ingdiba.bankingapp/com.ing.mobile.diba.startup.SplashActivity	ING	ic_5233d7dcef8d5800
 com.instagram.android/com.instagram.android.activity.MainTabActivity	Instagram	ic_3fa350632a16b184
 com.instantgaming.android/com.instantgaming.android.classic_icon	Instant Gaming	ic_e6874662ece20059
+eu.iserv.webapp/eu.iserv.webapp.presentation.main.MainActivity	IServ	ic_6d1e020f74b2262a
+com.itslearning.main/com.itslearning.main.MainActivity	itslearning	ic_0f4af882ab01d8ad
 com.google.android.apps.pixel.aurelius/com.google.android.apps.pixel.aurelius.app.TeaspoonActivity	Journal	ic_6e09a3b7502bb96d
 org.kde.kdeconnect_tp/org.kde.kdeconnect.ui.MainActivity	KDE Connect	ic_d2202b06c98386d2
 com.google.android.keep/com.google.android.keep.activities.BrowseActivity	Keep Notes	ic_b7a1fb168d8b96d7
@@ -95,8 +97,10 @@ com.paypal.android.p2pmobile/com.paypal.oslo.app.MainActivity	PayPal	ic_1abf10d8
 app.phantom/app.phantom.MainActivity	Phantom	ic_b30f0795df11147f
 com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity	Phone	ic_0836fd4d3cd07117
 com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity	Photos	ic_fb2c42e5707db5b3
+de.piboard.dashboard/de.piboard.dashboard.MainActivity	PiBoard	ic_e44190883abe8c65
 com.google.android.apps.wearables.maestro.companion/com.google.android.apps.wearables.maestro.companion.ui.ShortCutActivity	Pixel Buds	ic_6d3fa6018fb20880
 com.android.vending/com.android.vending.AssetBrowserActivity	Play Store	ic_e8604bad9b9e6fa7
+com.codebrewgames.pocketcity2/com.unity3d.player.UnityPlayerActivity	Pocket City 2	ic_1f4c55814f49f7ef
 com.amazon.avod/com.amazon.avod.client.activity.SplashScreenActivity	Prime Video	ic_ab982b3e746e6c92
 ch.protonmail.android/ch.protonmail.android.RoutingActivity	Proton Mail	ic_52ef617a9155e37b
 com.rarlab.rar/com.rarlab.rar.MainActivity	RAR	ic_da0b665b469ee99b
@@ -119,8 +123,10 @@ com.stremio.one/com.stremio.android.MainActivity	Stremio	ic_d791d17ab605ef16
 com.github.catfriend1.syncthingandroid/com.nutomic.syncthingandroid.onboarding.OnboardingActivity	Syncthing-Fork	ic_3bdbdf1c096f78c6
 org.telegram.messenger/org.telegram.messenger.DefaultIcon	Telegram	ic_7b0669322fe16e85
 com.android.virtualization.terminal/com.android.virtualization.terminal.new2.ui.MainActivity	Terminal	ic_b4c652e52376cba3
+com.android.virtualization.terminal/com.android.virtualization.terminal.MainActivity	Terminal	ic_488938ab3597a638
 com.server.auditor.ssh.client/com.server.auditor.ssh.client.navigation.MainActivity	Termius	ic_12e3bdeb4d1c4a07
 com.zhiliaoapp.musically/com.ss.android.ugc.aweme.splash.SplashActivity	TikTok	ic_fb23f697e6dfa9cb
+com.poiolabs.tileterm/dev.nextterm.MainActivity	TileTerm	ic_3350689f69607616
 com.amazon.dags.tableteducation/com.amazon.silk.silo.SiloShortcutActivity	Tips	ic_47839ed0a27a0766
 de.tk.tkapp/de.tk.tkapp.start.StartActivity	TK	ic_3655562158a7282e
 com.google.android.apps.translate/com.google.android.apps.translate.TranslateActivity	Translate	ic_22757ba219d0da99
@@ -132,6 +138,7 @@ com.google.android.apps.walletnfcrel/com.google.commerce.tapandpay.android.walle
 com.google.android.apps.wear.companion/com.google.android.apps.wear.companion.core.application.RootActivity	Watch	ic_4d5a497a3885fb55
 com.google.android.apps.weather/com.google.android.apps.weather.home.HomeActivity	Weather	ic_09f6306d5ad6da1d
 com.whatsapp/com.whatsapp.Main	WhatsApp	ic_6503640e5241b5ae
+com.ubnt.usurvey/com.ubnt.usurvey.ui.splash.SplashActivity	WiFiman	ic_2bc32f9a5f0b68c8
 com.wireguard.android/com.wireguard.android.activity.MainActivity	WireGuard	ic_2f8199f15cb64f00
 com.twitter.android/com.x.android.main.MainActivity	X	ic_eae4aa66c2015ba1
 com.microsoft.xboxone.smartglass/com.microsoft.xbox.LauncherActivity	XBOX	ic_34b25cc86a0d0623

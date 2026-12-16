@@ -132,17 +132,20 @@ fun Dashboard(all: List<Logo>, resume: Int) {
 
 @Composable
 fun Content(all: List<Logo>, resume: Int, wide: Boolean, short: Boolean, narrow: Boolean) {
-    var tab by rememberSaveable { mutableIntStateOf(0) }
+    val host = LocalContext.current as? Main
+    var tab by rememberSaveable {
+        mutableIntStateOf(if (host?.intent?.getBooleanExtra("dock", false) == true) 6 else 1)
+    }
     var query by rememberSaveable { mutableStateOf("") }
     var selected by remember { mutableStateOf<Logo?>(null) }
     var menu by remember { mutableStateOf(false) }
     var edit by rememberSaveable { mutableIntStateOf(-1) }
     val ctx = LocalContext.current
-    val tabs = listOf("Übersicht", "Icons", "Widgets", "Anfragen", "Einstellungen", "Über")
+    val tabs = listOf(1 to "Icons", 2 to "Widgets", 6 to "Dock", 4 to "Settings")
 
     val pages = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
     val openWidgets: (Int) -> Unit = { edit = it }
-    BackHandler(tab != 0) { if (edit >= 0) edit = -1 else tab = 0 }
+    BackHandler(tab != 1) { if (edit >= 0) edit = -1 else tab = 1 }
     if (edit >= 0) {
         Editor(edit, -edit - 1, done = { edit = -1 }, cancel = { edit = -1 })
         return
@@ -179,6 +182,15 @@ fun Content(all: List<Logo>, resume: Int, wide: Boolean, short: Boolean, narrow:
             Box {
                 IconButton({ menu = true }) { Icon(Icons.Default.MoreVert, "Menü") }
                 DropdownMenu(menu, { menu = false }, containerColor = Color(0xff171717)) {
+                    listOf("Übersicht" to 0, "Anfragen" to 3).forEach { (label, page) ->
+                        DropdownMenuItem(
+                            text = { Text(label) },
+                            onClick = {
+                                menu = false
+                                tab = page
+                            },
+                        )
+                    }
                     DropdownMenuItem(
                         text = { Text("Icon-Pack anwenden") },
                         onClick = {
@@ -204,7 +216,7 @@ fun Content(all: List<Logo>, resume: Int, wide: Boolean, short: Boolean, narrow:
                 .padding(vertical = if (short) 1.dp else 14.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            tabs.forEachIndexed { i, t ->
+            tabs.forEach { (i, t) ->
                 Pill(t, tab == i, narrow) {
                     tab = i
                     if (i == 1) query = ""
@@ -230,6 +242,7 @@ fun Content(all: List<Logo>, resume: Int, wide: Boolean, short: Boolean, narrow:
                     }
                 1 -> Gallery(all, query, { query = it }, { selected = it }, short)
                 2 -> pages.SaveableStateProvider("widgets") { Browser(resume, openWidgets) }
+                6 -> DockPanel(resume)
                 3 -> Requests(all, resume)
                 4 -> AppSettings(resume)
                 else -> About(all.size, resume)

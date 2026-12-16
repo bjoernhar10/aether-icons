@@ -177,11 +177,11 @@ fun Context.live(k: Int, s: Style): Lines {
         4 ->
             Lines(
                 if (s.yes("dateOn"))
-                    now.format(DateTimeFormatter.ofPattern("EEEE, d. MMMM", s.locale))
+                    now.format(DateTimeFormatter.ofPattern(s.tr("EEEE, d. MMMM"), s.locale))
                 else "",
                 now.format(DateTimeFormatter.ofPattern("HH:mm")),
                 if (s.yes("weekOn"))
-                    "KW " +
+                    s.tr("KW ") +
                         now.get(WeekFields.ISO.weekOfWeekBasedYear()) +
                         " · " +
                         now.get(WeekFields.ISO.weekBasedYear())
@@ -196,21 +196,23 @@ fun Context.live(k: Int, s: Style): Lines {
                         it.body.substringBefore('\n')
                 }
             Lines(
-                s.opt("group").ifBlank { titles.getValue(k) },
-                row(0) ?: if (k == 5) "Keine Notizen" else "Keine Aufgaben",
-                if (k == 5) "+ Neue Notiz" else row(1) ?: "+ Neue Aufgabe",
+                s.opt("group").ifBlank { s.title(k) },
+                row(0) ?: if (k == 5) s.tr("Keine Notizen") else s.tr("Keine Aufgaben"),
+                if (k == 5) s.tr("+ Neue Notiz") else row(1) ?: s.tr("+ Neue Aufgabe"),
             )
         }
         7 -> {
             val seconds = (s.left() + 999) / 1000
             Lines(
-                if (s.yes("break", false)) "Pause" else "Fokus",
+                if (s.yes("break", false)) s.tr("Erholung") else s.tr("Fokus"),
                 "%02d:%02d".format(seconds / 60, seconds % 60),
                 if (s.deadline() > 0) "Pause" else "Start",
             )
         }
         8 -> {
-            val date = s.target() ?: return Lines("Countdown", "Datum wählen", "JJJJ-MM-TT HH:mm")
+            val date =
+                s.target()
+                    ?: return Lines("Countdown", s.tr("Datum wählen"), s.tr("JJJJ-MM-TT HH:mm"))
             val remaining =
                 Duration.between(
                     now.atZone(ZoneId.systemDefault()),
@@ -221,11 +223,11 @@ fun Context.live(k: Int, s: Style): Lines {
             Lines(
                 s.opt("name").ifBlank { "Countdown" },
                 when {
-                    remaining.isNegative -> "Erreicht"
-                    days > 0 -> "$days " + if (days == 1L) "Tag" else "Tage"
+                    remaining.isNegative -> s.tr("Erreicht")
+                    days > 0 -> "$days " + if (days == 1L) s.tr("Tag") else s.tr("Tage")
                     else -> "%02d:%02d".format(remaining.toHours(), remaining.toMinutes() % 60)
                 },
-                date.format(DateTimeFormatter.ofPattern("dd.MM.yyyy · HH:mm")),
+                date.format(DateTimeFormatter.ofPattern(s.tr("dd.MM.yyyy") + " · HH:mm", s.locale)),
             )
         }
         9,
@@ -234,10 +236,10 @@ fun Context.live(k: Int, s: Style): Lines {
             val ctrl = controllers().firstOrNull()
             val data = ctrl?.metadata
             Lines(
-                if (ctrl?.playbackState?.state == PlaybackState.STATE_PLAYING) "Wiedergabe"
-                else "Musikplayer",
+                if (ctrl?.playbackState?.state == PlaybackState.STATE_PLAYING) s.tr("Wiedergabe")
+                else s.tr("Musikplayer"),
                 data?.description?.title?.toString()
-                    ?: if (ctrl == null) "Keine Sitzung" else ctrl.packageName,
+                    ?: if (ctrl == null) s.tr("Keine Sitzung") else ctrl.packageName,
                 data?.description?.subtitle?.toString() ?: "",
             )
         }
@@ -246,16 +248,18 @@ fun Context.live(k: Int, s: Style): Lines {
             val percent =
                 getSystemService(BatteryManager::class.java)
                     .getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
+            val chargeState = battery?.getIntExtra("status", -1)
             val status =
-                when (battery?.getIntExtra("status", -1)) {
-                    BatteryManager.BATTERY_STATUS_CHARGING -> "Wird geladen"
-                    BatteryManager.BATTERY_STATUS_FULL -> "Voll"
-                    BatteryManager.BATTERY_STATUS_NOT_CHARGING -> "Laden pausiert"
-                    else -> "Akkubetrieb"
+                when (chargeState) {
+                    BatteryManager.BATTERY_STATUS_CHARGING -> s.tr("Wird geladen")
+                    BatteryManager.BATTERY_STATUS_FULL -> s.tr("Voll")
+                    BatteryManager.BATTERY_STATUS_NOT_CHARGING -> s.tr("Laden pausiert")
+                    else -> s.tr("Akkubetrieb")
                 }
             Lines(
                 Build.MODEL + " · " + status,
-                if (percent in 0..100) "$percent %" else "Unbekannt",
+                if (percent in 0..100) "$percent %" else s.tr("Unbekannt"),
+                charging = chargeState == BatteryManager.BATTERY_STATUS_CHARGING,
                 progress = if (percent in 0..100) percent / 100f else null,
             )
         }
@@ -267,9 +271,10 @@ fun Context.live(k: Int, s: Style): Lines {
             Lines(
                 "Android " + Build.VERSION.RELEASE,
                 "RAM " + used(info.availMem, info.totalMem) + " %",
-                "Speicher " +
+                s.tr("Speicher ") +
                     used(stat.availableBytes, stat.totalBytes) +
-                    " %% · %.1f GB frei".format(stat.availableBytes / 1e9),
+                    " %% · %.1f GB ".format(s.locale, stat.availableBytes / 1e9) +
+                    s.tr("frei"),
             )
         }
         14 -> {
@@ -290,21 +295,22 @@ fun Context.live(k: Int, s: Style): Lines {
                 else null
             val type =
                 when {
-                    wifi -> "WLAN"
+                    wifi -> s.tr("WLAN")
                     caps == null -> "Offline"
-                    caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> "Mobilfunk"
+                    caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> s.tr("Mobilfunk")
                     caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> "Ethernet"
-                    else -> "Netzwerk"
+                    else -> s.tr("Netzwerk")
                 }
             Lines(
                 type +
-                    if (online) " · Internet" else if (caps != null) " · Nicht bestätigt" else "",
-                if (vpn) "VPN aktiv" else "Kein VPN erkannt",
+                    if (online) " · Internet"
+                    else if (caps != null) s.tr(" · Nicht bestätigt") else "",
+                if (vpn) s.tr("VPN aktiv") else s.tr("Kein VPN erkannt"),
                 if (signal != null && signal in -126..-1) "Signal $signal dBm"
-                else "Signal nicht verfügbar",
+                else s.tr("Signal nicht verfügbar"),
             )
         }
-        else -> Lines(s.opt("group").ifBlank { titles.getValue(k) }, "")
+        else -> Lines(s.opt("group").ifBlank { s.title(k) }, "")
     }
 }
 

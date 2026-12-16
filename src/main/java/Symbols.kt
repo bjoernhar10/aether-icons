@@ -92,8 +92,28 @@ fun Canvas.weatherSymbol(code: Int, day: Boolean) {
     restore()
 }
 
-fun Canvas.batterySymbol(level: Float) {
+fun Canvas.batterySymbol(level: Float, charging: Boolean = false) {
     val p = ink()
+    if (charging) {
+        save()
+        translate(0f, 10f)
+        scale(.8f, .8f)
+        batterySymbol(level)
+        restore()
+        drawPath(
+            Path().apply {
+                moveTo(94f, 27f)
+                lineTo(78f, 52f)
+                lineTo(87f, 52f)
+                lineTo(82f, 73f)
+                lineTo(100f, 46f)
+                lineTo(91f, 46f)
+                close()
+            },
+            Paint(p).apply { style = Paint.Style.FILL },
+        )
+        return
+    }
     drawRoundRect(6f, 27f, 85f, 73f, 9f, 9f, p)
     drawLine(94f, 44f, 94f, 56f, p)
     p.style = Paint.Style.FILL

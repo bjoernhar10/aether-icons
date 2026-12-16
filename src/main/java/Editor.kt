@@ -66,7 +66,7 @@ fun Preview(
                 value =
                     withContext(Dispatchers.IO) { c.render(k, s, w, h, density).asImageBitmap() }
             }
-        image?.let { Image(it, titles.getValue(k), Modifier.fillMaxSize()) }
+        image?.let { Image(it, s.title(k), Modifier.fillMaxSize()) }
         if (change != null && (k == 0 || k == 3)) {
             val prev = if (k == 0) .437f else .86f
             val next = if (k == 0) .925f else .936f
@@ -131,6 +131,7 @@ fun Editor(k: Int, id: Int, done: () -> Unit, cancel: () -> Unit) {
         while (true) {
             delay(
                 when (k) {
+                    11 -> 3000L
                     7 -> 1000L
                     10 -> 4000L
                     else -> 30000L
@@ -149,7 +150,7 @@ fun Editor(k: Int, id: Int, done: () -> Unit, cancel: () -> Unit) {
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
             granted = ok
             update(s.copy(events = ok))
-            if (!ok) c.note("Ohne Freigabe bleiben Termine ausgeblendet.")
+            if (!ok) c.note(s.tr("Ohne Freigabe bleiben Termine ausgeblendet."))
         }
     val list by
         produceState<List<Pair<Long, String>>>(emptyList(), granted) {
@@ -158,11 +159,11 @@ fun Editor(k: Int, id: Int, done: () -> Unit, cancel: () -> Unit) {
     val support = c.manager().isRequestPinAppWidgetSupported
     fun commit(add: Boolean) {
         if (add && k == 8 && s.target() == null) {
-            c.note("Bitte ein Datum wählen.")
+            c.note(s.tr("Bitte ein Datum wählen."))
             return
         }
         if (add && k in remote && s.opt("source").isBlank()) {
-            c.note("Bitte eine Quelle eintragen.")
+            c.note(s.tr("Bitte eine Quelle eintragen."))
             return
         }
         if (
@@ -173,7 +174,7 @@ fun Editor(k: Int, id: Int, done: () -> Unit, cancel: () -> Unit) {
                             it.contains("://") && android.net.Uri.parse(it).host.isNullOrBlank())
                 }
         ) {
-            c.note("Ungültige Verknüpfung")
+            c.note(s.tr("Ungültige Verknüpfung"))
             return
         }
         if (!add) c.save(id, s)
@@ -187,23 +188,18 @@ fun Editor(k: Int, id: Int, done: () -> Unit, cancel: () -> Unit) {
             }
         else if (add) {
             if (!runCatching { c.pin(k, s) }.getOrDefault(false))
-                c.note("Bitte über den Widget-Dialog des Launchers hinzufügen.")
+                c.note(s.tr("Bitte über den Widget-Dialog des Launchers hinzufügen."))
         } else {
-            c.note("Einstellungen gespeichert")
+            c.note(s.tr("Einstellungen gespeichert"))
             done()
         }
     }
     BackHandler { cancel() }
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            TextButton(cancel) { Text("Zurück") }
-            Text(
-                titles.getValue(k),
-                modifier = Modifier.weight(1f),
-                fontWeight = medium,
-                maxLines = 1,
-            )
-            TextButton({ commit(false) }) { Text("Speichern") }
+            TextButton(cancel) { Text(s.tr("Zurück")) }
+            Text(s.title(k), modifier = Modifier.weight(1f), fontWeight = medium, maxLines = 1)
+            TextButton({ commit(false) }) { Text(s.tr("Speichern")) }
         }
         DividerLine()
         BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
@@ -228,12 +224,13 @@ fun Editor(k: Int, id: Int, done: () -> Unit, cancel: () -> Unit) {
                         )
                     }
                     if (k < 4 && s.offset != 0)
-                        TextButton({ update(s.copy(offset = 0)) }) { Text("Heute") }
+                        TextButton({ update(s.copy(offset = 0)) }) { Text(s.tr("Heute")) }
                     if (id < 0) {
-                        if (support) Button({ commit(true) }) { Text("Zum Homescreen hinzufügen") }
+                        if (support)
+                            Button({ commit(true) }) { Text(s.tr("Zum Homescreen hinzufügen")) }
                         else
                             Text(
-                                "Nach dem Speichern im Widget-Menü des Launchers hinzufügen.",
+                                s.tr("Nach dem Speichern im Widget-Menü des Launchers hinzufügen."),
                                 color = gray,
                             )
                     }
@@ -247,77 +244,87 @@ fun Editor(k: Int, id: Int, done: () -> Unit, cancel: () -> Unit) {
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     Choices(
-                        "Widget-Fläche · Raster im Launcher anpassen",
-                        listOf("Klein", "Mittel", "Groß"),
+                        s.tr("Widget-Fläche · Raster im Launcher anpassen"),
+                        listOf(s.tr("Klein"), s.tr("Mittel"), s.tr("Groß")),
                         size,
                     ) {
                         update(s.set("frame", it))
                     }
                     if (k >= 4) Specific(k, s, ::update) { revision++ }
                     DividerLine()
-                    Title("Darstellung", 18)
+                    Title(s.tr("Darstellung"), 18)
                     Choices(
-                        "Hintergrund",
-                        listOf("Schwarz", "Graphit", "Grau"),
+                        s.tr("Hintergrund"),
+                        listOf(s.tr("Schwarz"), s.tr("Graphit"), s.tr("Grau")),
                         listOf(0, 20, 45).indexOf(s.num("bg")),
                     ) {
                         update(s.set("bg", listOf(0, 20, 45)[it]))
                     }
                     Choices(
-                        "Schrift",
-                        listOf("Standard", "Medium", "Serif", "Mono"),
+                        s.tr("Schrift"),
+                        listOf(s.tr("Standard"), "Medium", "Serif", "Mono"),
                         s.num("face"),
                     ) {
                         update(s.set("face", it))
                     }
-                    Range("Innenabstand", s.num("padding"), 0..18, " dp") {
+                    Range(s.tr("Innenabstand"), s.num("padding"), 0..18, " dp") {
                         update(s.set("padding", it))
                     }
-                    Range("Transparenz", 100 - s.alpha, 0..100, " %") {
+                    Range(s.tr("Transparenz"), 100 - s.alpha, 0..100, " %") {
                         update(s.copy(alpha = 100 - it))
                     }
-                    Range("Eckenradius", s.radius, 0..48, " dp") { update(s.copy(radius = it)) }
-                    Range("Schriftgröße", s.font, 75..125, " %") { update(s.copy(font = it)) }
-                    Setting("Rahmen", s.border > 0) { update(s.copy(border = if (it) 1 else 0)) }
+                    Range(s.tr("Eckenradius"), s.radius, 0..48, " dp") {
+                        update(s.copy(radius = it))
+                    }
+                    Range(s.tr("Schriftgröße"), s.font, 75..125, " %") { update(s.copy(font = it)) }
+                    Setting(s.tr("Rahmen"), s.border > 0) {
+                        update(s.copy(border = if (it) 1 else 0))
+                    }
                     if (s.border > 0)
-                        Range("Rahmenstärke", s.border, 1..5, " dp") { update(s.copy(border = it)) }
+                        Range(s.tr("Rahmenstärke"), s.border, 1..5, " dp") {
+                            update(s.copy(border = it))
+                        }
                     DividerLine()
                     if (s.border > 0)
                         Choices(
-                            "Rahmenfarbe",
-                            listOf("Dunkel", "Grau", "Weiß"),
+                            s.tr("Rahmenfarbe"),
+                            listOf(s.tr("Dunkel"), s.tr("Grau"), s.tr("Weiß")),
                             listOf(55, 116, 255).indexOf(s.num("stroke", 116)),
                         ) {
                             update(s.set("stroke", listOf(55, 116, 255)[it]))
                         }
+                    Choices(
+                        s.tr("Sprache"),
+                        listOf(s.tr("Standard"), "System", "Deutsch", "English"),
+                        s.lang + 1,
+                    ) {
+                        update(s.copy(lang = it - 1))
+                    }
                     if (k < 4) {
                         if (k == 0 || k == 3)
                             Choices(
-                                "Wochenbeginn",
-                                listOf("Montag", "Sonntag"),
+                                s.tr("Wochenbeginn"),
+                                listOf(s.tr("Montag"), s.tr("Sonntag")),
                                 if (s.sunday) 1 else 0,
                             ) {
                                 update(s.copy(sunday = it == 1))
                             }
                         Choices(
-                            "Datumsformat",
-                            listOf("Monatsname", "Numerisch"),
+                            s.tr("Datumsformat"),
+                            listOf(s.tr("Monatsname"), s.tr("Numerisch")),
                             if (s.numeric) 1 else 0,
                         ) {
                             update(s.copy(numeric = it == 1))
                         }
-                        Choices("Sprache", listOf("Automatisch", "Deutsch", "English"), s.lang) {
-                            update(s.copy(lang = it))
-                        }
                         DividerLine()
-                        Setting("Termine anzeigen", s.events && granted) {
+                        Setting(s.tr("Termine anzeigen"), s.events && granted) {
                             if (it && !c.allowed()) request.launch(READ)
                             else update(s.copy(events = it))
                         }
                         if (granted && s.events) {
-                            Text("Kalender", color = gray)
-                            (listOf(-1L to "Alle sichtbaren Kalender") + list).forEach { (n, name)
-                                ->
+                            Text(s.tr("Kalender"), color = gray)
+                            (listOf(-1L to s.tr("Alle sichtbaren Kalender")) + list).forEach {
+                                (n, name) ->
                                 Row(
                                     Modifier.fillMaxWidth().clickable {
                                         update(s.copy(calendar = n))
@@ -330,13 +337,13 @@ fun Editor(k: Int, id: Int, done: () -> Unit, cancel: () -> Unit) {
                             }
                         } else
                             Text(
-                                "Termine werden nur mit deiner Kalenderfreigabe gelesen.",
+                                s.tr("Termine werden nur mit deiner Kalenderfreigabe gelesen."),
                                 color = gray,
                                 fontSize = 14.sp,
                             )
                     }
                     TextButton({ update(Style(events = k == 2 && granted)) }) {
-                        Text("Auf Standard zurücksetzen")
+                        Text(s.tr("Auf Standard zurücksetzen"))
                     }
                 }
             }

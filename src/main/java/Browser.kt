@@ -157,7 +157,7 @@ fun Browser(resume: Int, open: (Int) -> Unit) {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(Modifier.weight(1f)) {
-                        Text(titles.getValue(k), fontWeight = medium, fontSize = 16.sp)
+                        Text(s.title(k), fontWeight = medium, fontSize = 16.sp)
                         Text(
                             if (id > 0) "Instanz $id" else categories[category.getValue(k)],
                             fontSize = 12.sp,
@@ -189,6 +189,12 @@ fun AppSettings(resume: Int) {
         Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
+        var global by remember { mutableIntStateOf(Language.global) }
+        Choices("Standard-Widget-Sprache", listOf("System", "Deutsch", "English"), global) {
+            global = it
+            Language.change(c, it)
+        }
+        DividerLine()
         Title("Zugriff & Datenquellen", 24)
         Text(if (active) "Kalenderzugriff erteilt" else "Kein Kalenderzugriff")
         if (!active) OutlinedButton({ permission.launch(READ) }) { Text("Lesezugriff anfragen") }

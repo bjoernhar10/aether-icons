@@ -1,6 +1,6 @@
 # Aether
 
-A monochrome icon pack and widget suite for Android. Aether pairs white app logos on pure black tiles with **17 native widgets** you can configure independently. Built with Kotlin and Jetpack Compose, with Smart Launcher 6 as the primary launcher.
+An Android personalization suite with an optional floating dock. Aether pairs white app logos on pure black tiles with **17 native widgets** you can configure independently. Built with Kotlin and Jetpack Compose, with Smart Launcher 6 as the primary launcher.
 
 [Download the latest APK](https://github.com/bjoernhar10/aether-icons/releases/latest) · [Screenshots](#screenshots) · [Build from source](#build-from-source)
 
@@ -8,14 +8,14 @@ A monochrome icon pack and widget suite for Android. Aether pairs white app logo
 
 ## What you can do
 
-- Browse **141 icons**, search by app or package name, and tap an icon for a larger preview. Export missing launcher mappings as XML from **Anfragen**.
+- Browse **148 icons**, search by app or package name, and tap an icon for a larger preview. Export missing launcher mappings as XML from **⋮ → Anfragen**.
 - Search widgets, preview changes, and adjust size, transparency, typeface, spacing, and borders. Aether stores each placed widget's settings separately.
 - Keep notes and tasks on your device. Use the same list name across widgets to share their entries.
 - Choose a city or coordinates for [Open-Meteo](https://open-meteo.com/) forecasts. Follow a GitHub repository's stars, open issues, and pull requests.
 
 ## Screenshots
 
-Screenshots from an Android 16 tablet. The app interface is in German. Calendar labels can follow the system language or use German or English.
+Screenshots from an Android 16 tablet. The app interface is in German. These screenshots predate the four-tab navigation. Widgets and the dock support German and English.
 
 | Icon gallery | Widget browser |
 | --- | --- |
@@ -37,15 +37,25 @@ Screenshots from an Android 16 tablet. The app interface is in German. Calendar 
 ## Install and use
 
 1. Download the signed APK from [Releases](https://github.com/bjoernhar10/aether-icons/releases) and install it on Android 8.0 or later.
-2. Open **Aether → Übersicht → Als Icon-Pack anwenden** to apply the pack in Smart Launcher 6.
+2. Open **Aether → ⋮ → Übersicht → Als Icon-Pack anwenden** to apply the pack in Smart Launcher 6.
 3. Open **Widgets**, select a widget, and choose **Zum Homescreen hinzufügen**. You can also use your launcher's widget picker.
 4. To change one copy, open **Widgets → Platziert** and select it. Your launcher controls the final grid size and placement.
 
 The widgets use Android RemoteViews and work without KWGT. Icon packs require a compatible launcher. Android may defer background updates and timer transitions to save power.
 
+## Dock and widget languages in 4.0
+
+- **Settings → Standard-Widget-Sprache** selects the default. In the widget editor choose Default, System, Deutsch or English. Existing calendar and clock overrides take precedence. Saved widget content is left intact.
+- **Dock** lets you preview, pin, reorder and launch apps. Long press a favorite to drag it. Appearance controls the edge, alignment, size and spacing. Advanced includes the independent dock language and a reset action.
+- Enable the dock to request display over other apps. The foreground service provides an ongoing notification with a stop action. The service uses a small edge handle or the visible dock window. Some system screens and other apps may suppress overlays.
+- Swipe inward from the handle, use the app shortcut, or add the optional Aether Dock tile. In keyboard mode use arrows, Tab, Enter or Escape. Type to filter the drawer.
+- **Dock → Behavior → Always show on home screen only** keeps the dock visible on the default launcher and hides it in other apps until opened by shortcut or key. Home detection, recent apps and per-app exclusions need usage access. The optional accessibility service filters the configured key combination while enabled. It cannot read window contents. System-reserved keys may never reach Aether.
+- On the Alexa Tablet Pro Keyboard, enable **Dock → Gestures & keys → Amazon dock key · Left Meta**. With home detection enabled, a press opens the drawer on the home screen and toggles the dock in other apps. Press again to close the drawer.
+- The dock starts disabled. Startup after reboot is opt-in. The dock uses the existing icon mapping and falls back to a monochrome initial for unmapped apps.
+
 ## Updates
 
-Version 3.5 adds in-app updates. Install it once from [Releases](https://github.com/bjoernhar10/aether-icons/releases/latest). Open **Über → App-Updates** to check manually or turn automatic checks on or off.
+Version 3.5 adds in-app updates. Install it once from [Releases](https://github.com/bjoernhar10/aether-icons/releases/latest). Open **⋮ → Über → App-Updates** to check manually or turn automatic checks on or off.
 
 By default, Aether checks the public GitHub Releases API about every 12 hours. An in-app banner announces new stable versions. Downloads require a tap. Aether verifies the size, SHA-256 digest, Android package, version and signing certificate before handing the APK to Android. You may need to allow installations from Aether, then return to the app and confirm the installation.
 

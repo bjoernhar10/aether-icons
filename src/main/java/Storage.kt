@@ -21,7 +21,13 @@ fun Context.hasStyle(id: Int) = stored(id) != null
 fun Context.style(id: Int): Style {
     val value = stored(id)
     if (value == null && id == -3) return Style(events = allowed())
-    val saved = decode(value)
+    val decoded = decode(value)
+    // Before v4 only calendar and clock widgets exposed a language selector.
+    val legacy =
+        value != null && !org.json.JSONObject(value).has("languageVersion") && decoded.lang == 1
+    val saved =
+        if (legacy && (if (id < 0) -id - 1 else kind(id) ?: -1) > 4) decoded.copy(lang = -1)
+        else decoded
     return if (id == -8) saved.transition("expire") else saved
 }
 

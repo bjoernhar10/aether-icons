@@ -1,0 +1,1 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android"><shortcut android:shortcutId="dock" android:icon="@drawable/pack" android:shortcutShortLabel="@string/dock_title"><intent android:action="android.intent.action.VIEW" android:targetPackage="de.local.blackiconpack" android:targetClass="de.local.blackiconpack.DockShortcut"/></shortcut></shortcuts>

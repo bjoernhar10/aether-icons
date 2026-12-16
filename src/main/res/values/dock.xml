@@ -1,0 +1,4 @@
+<resources>
+<string name="dock_keys_info">Optional keyboard shortcut for Aether Dock. Only selected shortcuts or the optional Amazon dock key toggle the dock. No screen content is read or keys recorded.</string>
+<string name="dock_title">Aether Dock</string>
+</resources>

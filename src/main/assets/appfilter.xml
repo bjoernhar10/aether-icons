@@ -61,6 +61,8 @@
   <item component="ComponentInfo{de.ingdiba.bankingapp/com.ing.mobile.diba.startup.SplashActivity}" drawable="ic_5233d7dcef8d5800" />
   <item component="ComponentInfo{com.instagram.android/com.instagram.android.activity.MainTabActivity}" drawable="ic_3fa350632a16b184" />
   <item component="ComponentInfo{com.instantgaming.android/com.instantgaming.android.classic_icon}" drawable="ic_e6874662ece20059" />
+  <item component="ComponentInfo{eu.iserv.webapp/eu.iserv.webapp.presentation.main.MainActivity}" drawable="ic_6d1e020f74b2262a" />
+  <item component="ComponentInfo{com.itslearning.main/com.itslearning.main.MainActivity}" drawable="ic_0f4af882ab01d8ad" />
   <item component="ComponentInfo{com.google.android.apps.pixel.aurelius/com.google.android.apps.pixel.aurelius.app.TeaspoonActivity}" drawable="ic_6e09a3b7502bb96d" />
   <item component="ComponentInfo{org.kde.kdeconnect_tp/org.kde.kdeconnect.ui.MainActivity}" drawable="ic_d2202b06c98386d2" />
   <item component="ComponentInfo{com.google.android.keep/com.google.android.keep.activities.BrowseActivity}" drawable="ic_b7a1fb168d8b96d7" />
@@ -96,8 +98,10 @@
   <item component="ComponentInfo{app.phantom/app.phantom.MainActivity}" drawable="ic_b30f0795df11147f" />
   <item component="ComponentInfo{com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity}" drawable="ic_0836fd4d3cd07117" />
   <item component="ComponentInfo{com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity}" drawable="ic_fb2c42e5707db5b3" />
+  <item component="ComponentInfo{de.piboard.dashboard/de.piboard.dashboard.MainActivity}" drawable="ic_e44190883abe8c65" />
   <item component="ComponentInfo{com.google.android.apps.wearables.maestro.companion/com.google.android.apps.wearables.maestro.companion.ui.ShortCutActivity}" drawable="ic_6d3fa6018fb20880" />
   <item component="ComponentInfo{com.android.vending/com.android.vending.AssetBrowserActivity}" drawable="ic_e8604bad9b9e6fa7" />
+  <item component="ComponentInfo{com.codebrewgames.pocketcity2/com.unity3d.player.UnityPlayerActivity}" drawable="ic_1f4c55814f49f7ef" />
   <item component="ComponentInfo{com.amazon.avod/com.amazon.avod.client.activity.SplashScreenActivity}" drawable="ic_ab982b3e746e6c92" />
   <item component="ComponentInfo{ch.protonmail.android/ch.protonmail.android.RoutingActivity}" drawable="ic_52ef617a9155e37b" />
   <item component="ComponentInfo{com.rarlab.rar/com.rarlab.rar.MainActivity}" drawable="ic_da0b665b469ee99b" />
@@ -120,8 +124,10 @@
   <item component="ComponentInfo{com.github.catfriend1.syncthingandroid/com.nutomic.syncthingandroid.onboarding.OnboardingActivity}" drawable="ic_3bdbdf1c096f78c6" />
   <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.DefaultIcon}" drawable="ic_7b0669322fe16e85" />
   <item component="ComponentInfo{com.android.virtualization.terminal/com.android.virtualization.terminal.new2.ui.MainActivity}" drawable="ic_b4c652e52376cba3" />
+  <item component="ComponentInfo{com.android.virtualization.terminal/com.android.virtualization.terminal.MainActivity}" drawable="ic_488938ab3597a638" />
   <item component="ComponentInfo{com.server.auditor.ssh.client/com.server.auditor.ssh.client.navigation.MainActivity}" drawable="ic_12e3bdeb4d1c4a07" />
   <item component="ComponentInfo{com.zhiliaoapp.musically/com.ss.android.ugc.aweme.splash.SplashActivity}" drawable="ic_fb23f697e6dfa9cb" />
+  <item component="ComponentInfo{com.poiolabs.tileterm/dev.nextterm.MainActivity}" drawable="ic_3350689f69607616" />
   <item component="ComponentInfo{com.amazon.dags.tableteducation/com.amazon.silk.silo.SiloShortcutActivity}" drawable="ic_47839ed0a27a0766" />
   <item component="ComponentInfo{de.tk.tkapp/de.tk.tkapp.start.StartActivity}" drawable="ic_3655562158a7282e" />
   <item component="ComponentInfo{com.google.android.apps.translate/com.google.android.apps.translate.TranslateActivity}" drawable="ic_22757ba219d0da99" />
@@ -133,6 +139,7 @@
   <item component="ComponentInfo{com.google.android.apps.wear.companion/com.google.android.apps.wear.companion.core.application.RootActivity}" drawable="ic_4d5a497a3885fb55" />
   <item component="ComponentInfo{com.google.android.apps.weather/com.google.android.apps.weather.home.HomeActivity}" drawable="ic_09f6306d5ad6da1d" />
   <item component="ComponentInfo{com.whatsapp/com.whatsapp.Main}" drawable="ic_6503640e5241b5ae" />
+  <item component="ComponentInfo{com.ubnt.usurvey/com.ubnt.usurvey.ui.splash.SplashActivity}" drawable="ic_2bc32f9a5f0b68c8" />
   <item component="ComponentInfo{com.wireguard.android/com.wireguard.android.activity.MainActivity}" drawable="ic_2f8199f15cb64f00" />
   <item component="ComponentInfo{com.twitter.android/com.x.android.main.MainActivity}" drawable="ic_eae4aa66c2015ba1" />
   <item component="ComponentInfo{com.microsoft.xboxone.smartglass/com.microsoft.xbox.LauncherActivity}" drawable="ic_34b25cc86a0d0623" />
